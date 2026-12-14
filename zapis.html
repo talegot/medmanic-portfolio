@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Запись на приём · МедМаникюр, Новосибирск</title>
+<meta name="description" content="Онлайн-запись в студию медицинского маникюра «МедМаникюр» в Новосибирске: выберите услугу и категорию мастера. Данные не сохраняются на сайте.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tenor+Sans&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%231f6e68%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%276%27 fill=%27none%27 stroke=%27%23f2fbf9%27 stroke-width=%272%27/%3E%3C/svg%3E">
+<style>
+  :root {
+    --canvas: #f2f7f6; --surface: #ffffff;
+    --ink: #142523; --soft: #516663; --accent: #1f6e68; --tint: #d6ebe8;
+    --hair: rgb(20 37 35 / .14);
+    --font-display: "Tenor Sans", Georgia, serif;
+    --font-text: "Onest", "Segoe UI", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { background: var(--canvas); }
+  body { margin: 0; color: var(--ink); font-family: var(--font-text); font-size: 1rem; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  a { color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: .18em; }
+  a:hover { color: var(--accent); }
+  .wrap { max-width: 44rem; margin: 0 auto; padding: 0 24px; }
+
+  .top { border-bottom: 1px solid var(--hair); background: var(--surface); }
+  .top__in { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; flex-wrap: wrap; padding-block: 8px; }
+  .top__mark { font-family: var(--font-display); font-weight: 400; font-size: 1.15rem; text-decoration: none; display: inline-flex; align-items: center; gap: .5em; }
+  .top__mark i { width: .85em; height: .85em; border-radius: 50%; background: var(--accent); display: inline-block; flex: none; }
+  .top__back { font-size: .95rem; color: var(--soft); text-decoration: none; display: inline-flex; align-items: center; gap: .4em; min-height: 44px; }
+
+  main { padding: clamp(2rem, 5vw, 3.5rem) 0 0; }
+  h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(2rem, 1.4rem + 2.4vw, 2.8rem); line-height: 1.1; margin: 0 0 .6rem; letter-spacing: 0; }
+  .lead { color: var(--soft); margin: 0 0 1.75rem; max-width: 54ch; }
+
+  .card { background: var(--surface); border-radius: 16px; padding: clamp(1.25rem, 3vw, 2rem); box-shadow: 0 1px 0 var(--hair), 0 14px 40px rgb(22 68 63 / .08); }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+  .field { display: grid; gap: .4rem; }
+  .field--full { grid-column: 1 / -1; }
+  label { font-size: .95rem; font-weight: 500; }
+  label .opt { color: var(--soft); font-weight: 400; }
+  input[type="text"], select, textarea {
+    width: 100%; font: inherit; font-size: 1rem; color: var(--ink); background: var(--canvas);
+    border: 1px solid var(--hair); border-radius: 12px; padding: .75rem .9rem; min-height: 48px;
+    transition: border-color .2s, box-shadow .2s, background-color .2s;
+  }
+  textarea { min-height: 90px; resize: vertical; }
+  input::placeholder, textarea::placeholder { color: #8a9c99; }
+  input:focus, select:focus, textarea:focus { outline: none; background: var(--surface); border-color: var(--accent); box-shadow: 0 0 0 3px rgb(31 110 104 / .16); }
+  .field.is-error input, .field.is-error textarea, .field.is-error select { border-color: #b4483f; box-shadow: 0 0 0 3px rgb(180 72 63 / .14); }
+  .err { font-size: .85rem; color: #9c3b33; min-height: 1.05em; }
+
+  .seg { display: flex; gap: .5rem; flex-wrap: wrap; }
+  .seg label { position: relative; display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; padding: .35rem .9rem; border-radius: 999px; background: var(--canvas); border: 1px solid var(--hair); cursor: pointer; font-weight: 400; font-size: .93rem; }
+  .seg input { position: absolute; opacity: 0; pointer-events: none; }
+  .seg label:has(input:checked) { background: var(--tint); border-color: var(--accent); font-weight: 500; }
+  .seg label:has(input:focus-visible) { box-shadow: 0 0 0 3px rgb(31 110 104 / .25); }
+
+  .consent { display: flex; align-items: flex-start; gap: .65rem; margin-top: 1.25rem; font-size: .9rem; color: var(--soft); cursor: pointer; }
+  .consent input { width: 1.2rem; height: 1.2rem; margin-top: .15em; accent-color: var(--accent); flex: none; }
+  .consent a { color: var(--soft); }
+
+  .actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; margin-top: 1.25rem; }
+  .send { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 52px; padding: .7rem .9rem; border: 0; border-radius: 12px; font: inherit; font-size: .98rem; font-weight: 600; cursor: pointer; transition: background-color .2s, transform .2s; white-space: nowrap; }
+  .send svg { width: 1.2rem; height: 1.2rem; flex: none; }
+  .send:active { transform: translateY(1px); }
+  .send--wa { background: #25d366; color: #062e1c; }
+  .send--wa:hover { background: #1fc05b; color: #062e1c; }
+  .send--tg { background: #0e7cb4; color: #fff; }
+  .send--tg:hover { background: #0b6c9e; color: #fff; }
+
+  .hint { margin: .9rem 0 0; font-size: .9rem; color: var(--soft); }
+  .status { margin: .7rem 0 0; font-size: .92rem; color: var(--accent); font-weight: 500; min-height: 1.2em; }
+  .status.is-bad { color: #9c3b33; }
+
+  .mini { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem 1.4rem; margin: 1.75rem 0 0; padding-top: 1.25rem; border-top: 1px solid var(--hair); font-size: .95rem; color: var(--soft); }
+  .mini b { display: block; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink); font-weight: 600; margin-bottom: .15em; }
+  .mini a { color: var(--ink); }
+
+  footer { margin-top: 2.5rem; border-top: 1px solid var(--hair); padding: 1.25rem 0 2.5rem; color: var(--soft); font-size: .9rem; }
+  footer a { color: var(--soft); }
+
+  @media (max-width: 640px) {
+    .wrap { padding: 0 20px; }
+    .row { grid-template-columns: 1fr; }
+    .actions { grid-template-columns: 1fr; }
+    .mini { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top__in">
+    <a class="top__mark" href="index.html"><i aria-hidden="true"></i>МедМаникюр</a>
+    <a class="top__back" href="index.html"><span aria-hidden="true">←</span> На главную</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <h1>Запись на приём</h1>
+    <p class="lead">Выберите услугу и категорию мастера. Это демонстрационная форма: сообщение собирается в вашем браузере и никуда не отправляется.</p>
+
+    <form class="card" id="zayavka" novalidate>
+      <div class="row">
+        <div class="field" id="f-name">
+          <label for="name">Как к вам обращаться</label>
+          <input type="text" id="name" name="name" placeholder="Имя" autocomplete="given-name">
+          <span class="err" aria-live="polite"></span>
+        </div>
+        <div class="field" id="f-contact">
+          <label for="contact">Телефон или ник в мессенджере</label>
+          <input type="text" id="contact" name="contact" placeholder="+7 ... или @ник" autocomplete="tel">
+          <span class="err" aria-live="polite"></span>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field" id="f-service">
+          <label for="service">Услуга</label>
+          <select id="service" name="service">
+            <option value="Аппаратный маникюр">Аппаратный маникюр · от 1400 ₽</option>
+            <option value="Маникюр с гель-лаком">Маникюр с гель-лаком · от 2900 ₽</option>
+            <option value="Пилочный маникюр">Пилочный маникюр · от 1600 ₽</option>
+            <option value="Укрепление ногтей">Укрепление ногтей (IBX / гель) · от 740 ₽</option>
+            <option value="Лечение деформированных ногтей">Лечение деформированных ногтей · от 1470 ₽</option>
+            <option value="Детский маникюр">Детский маникюр · от 700 ₽</option>
+            <option value="Консультация специалиста">Консультация специалиста · 1050 ₽</option>
+          </select>
+          <span class="err" aria-live="polite"></span>
+        </div>
+        <div class="field">
+          <label>Категория мастера</label>
+          <div class="seg">
+            <label><input type="radio" name="tier" value="вторая категория" checked> Вторая</label>
+            <label><input type="radio" name="tier" value="высшая категория"> Высшая</label>
+            <label><input type="radio" name="tier" value="без разницы"> Не важно</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field field--full">
+          <label for="time">Когда удобно <span class="opt">– необязательно</span></label>
+          <input type="text" id="time" name="time" placeholder="Например: будни после 18:00 или суббота утром">
+        </div>
+        <div class="field field--full">
+          <label for="note">Что беспокоит в ногтях <span class="opt">– необязательно</span></label>
+          <textarea id="note" name="note" placeholder="Например: ногти стали ломкими после гель-лака, есть утолщение"></textarea>
+        </div>
+      </div>
+
+      <label class="consent">
+        <input type="checkbox" id="agree" checked>
+        <span>Согласен(на) на обработку персональных данных в соответствии с <a href="index.html#policy">политикой конфиденциальности</a></span>
+      </label>
+
+      <div class="actions">
+        <button type="button" class="send send--wa" data-send="wa">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-.9 1.2c-.2.2-.4.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5s.1-.4 0-.5c-.1-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3ZM12 21.7h-.1c-1.7 0-3.4-.5-4.9-1.4l-.4-.2-3.6 1 1-3.5-.2-.4c-.9-1.5-1.4-3.3-1.4-5.1 0-5.4 4.4-9.8 9.8-9.8 2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.8 6.9 0 5.4-4.4 9.8-9.8 9.8Zm8.4-18.1C18.2 1.4 15.2.3 12 .3 5.6.3.3 5.6.3 12c0 2.1.5 4.1 1.6 5.9L.2 23.7l6-1.6c1.7.9 3.7 1.4 5.7 1.4h.1c6.5 0 11.7-5.3 11.7-11.7 0-3.1-1.2-6.1-3.3-8.2Z"/></svg>
+          В WhatsApp
+        </button>
+        <button type="button" class="send send--tg" data-send="tg">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.4c.2-.9-.7-1.5-1.5-1.2L2.9 10.1c-1 .4-1 1.7.1 2l4.6 1.5 1.7 5.2c.3.9 1.4 1.1 2 .4l2.4-2.6 4.6 3.4c.8.6 1.9.1 2.1-.9l2.5-14.7ZM9.1 13.2 18 6.9l-6.8 7.5-.3 3-1.8-4.2Z"/></svg>
+          В Telegram
+        </button>
+      </div>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+
+      <div class="mini">
+        <span><b>Часы приёма</b>ежедневно 09:00–21:00</span>
+        <span><b>Адрес</b>Ядринцевская ул., 18, этаж 1, Новосибирск</span>
+        <span><b>Телефон</b><a href="tel:+73830000000">+7 (383) 000-00-00</a></span>
+        <span><b>Массаж рук</b>входит в каждый приём</span>
+      </div>
+    </form>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>МедМаникюр · Новосибирск · демо-версия для портфолио · </span><a href="index.html#policy">политика конфиденциальности</a>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var form = document.getElementById('zayavka');
+  var status = document.getElementById('status');
+
+  function val(id) { return (document.getElementById(id).value || '').trim(); }
+
+  function buildText() {
+    var tier = form.querySelector('input[name="tier"]:checked');
+    var lines = ['Здравствуйте! Хочу записаться в «МедМаникюр».'];
+    lines.push('Имя: ' + val('name'));
+    lines.push('Связь: ' + val('contact'));
+    lines.push('Услуга: ' + val('service'));
+    lines.push('Мастер: ' + (tier ? tier.value : ''));
+    if (val('time')) lines.push('Удобно: ' + val('time'));
+    if (val('note')) lines.push('По ногтям: ' + val('note'));
+    return lines.join('\n');
+  }
+
+  function setError(fieldId, msg) {
+    var box = document.getElementById(fieldId);
+    var err = box.querySelector('.err');
+    box.classList.toggle('is-error', !!msg);
+    err.textContent = msg || '';
+    return !msg;
+  }
+
+  function flash(msg, bad) {
+    status.textContent = msg;
+    status.classList.toggle('is-bad', !!bad);
+  }
+
+  form.querySelectorAll('input, select, textarea').forEach(function (el) {
+    el.addEventListener('input', function () {
+      var box = el.closest('.field');
+      if (box && box.classList.contains('is-error')) setError(box.id, '');
+      if (status.textContent) status.textContent = '';
+    });
+  });
+
+  form.addEventListener('submit', function (e) { e.preventDefault(); });
+
+  document.querySelectorAll('[data-send]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var ok = true;
+      ok = setError('f-name', val('name') ? '' : 'Напишите, как к вам обращаться') && ok;
+      ok = setError('f-contact', val('contact') ? '' : 'Оставьте телефон или ник в мессенджере') && ok;
+      if (!ok) {
+        flash('Заполните имя и способ связи.', true);
+        var first = document.querySelector('.field.is-error input');
+        if (first) first.focus();
+        return;
+      }
+      if (!document.getElementById('agree').checked) {
+        flash('Отметьте согласие с политикой обработки данных.', true);
+        return;
+      }
+      copyText(buildText());
+      var channel = btn.dataset.send === 'wa' ? 'WhatsApp' : 'Telegram';
+      flash('Это демо: сообщение никуда не уходит. В рабочей версии здесь откроется чат в ' + channel + ' с готовым текстом.');
+    });
+  });
+
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).catch(function () { return legacyCopy(text); });
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+
+  function legacyCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    return true;
+  }
+})();
+</script>
+
+</body>
+</html>
